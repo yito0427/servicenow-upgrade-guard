@@ -1,4 +1,4 @@
-import { Table, StringColumn, ChoiceColumn } from '@servicenow/sdk/core'
+import { Table, StringColumn, ChoiceColumn, BooleanColumn } from '@servicenow/sdk/core'
 
 // Variable name must match the table name.
 export const x_2330229_pocguard_request = Table({
@@ -17,5 +17,7 @@ export const x_2330229_pocguard_request = Table({
             default: '3',
             dropdown: 'dropdown_with_none',
         }),
+        // v1.1.0: set by the business rule when impact is High or Medium
+        escalated: BooleanColumn({ label: 'Escalated', default: false }),
     },
 })
