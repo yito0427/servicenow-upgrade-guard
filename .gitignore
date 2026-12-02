@@ -14,3 +14,12 @@ test-results/
 
 # OS
 .DS_Store
+
+# ServiceNow SDK: credentials and local state (never commit)
+.now-sdk/
+credentials.enc
+*.credentials*
+sdk-app/.now/
+sdk-app/dist/
+sdk-app/target/
+sdk-app/@types/
