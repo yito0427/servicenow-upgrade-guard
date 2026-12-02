@@ -15,7 +15,14 @@
 | 10 | 新規 | Scripted REST「PoC Incident Summary」GET /api/2330229/poc_incident/summary | 有効なインシデントを影響度別に件数集計して返す | 新規レコードの削除 |
 | 11 | OOB変更 | SOW（view: sow）のインシデント「Impact」セクション | u_business_impact を追加 | 要素の削除 |
 
-未着手: #8 2段階承認フロー（Flow Designer の画面操作が必要）、#12 SDKスコープアプリ（Mac mini）。
+| 8 | 新規＋OOB変更 | フロー「PoC Laptop two-stage approval」（Service Catalogトリガー）と Standard Laptop の紐付け | 1段目: 依頼者の上長が承認。承認されたら2段目: Hardware グループの誰かが承認。Standard Laptop のフローを OOB の「Service Catalog item request」から差し替え（元の履行タスク作成はなくなる） | 紐付けを元のフローに戻し、フローを無効化 |
+
+未着手: #12 SDKスコープアプリ（Mac mini）。
+
+## 気づいたこと（実証の材料）
+
+- **スクリプトで作ったフォーム変更はアップデートセットに一部しか記録されなかった。** sys_ui_element をGlideRecordで直接追加すると、セクション単位の「Form Layout」が記録されない。GlideUpdateManager2().saveRecord() で明示的に記録して解決（新セクション、メイン、SOWのImpact、フォームのセクション順の4件）。顧客環境でも「画面以外の手段で入れた変更が移送・切戻しから漏れる」典型例になる。
+- 最終的なアップデートセットの記録は20件前後（種類: 辞書、選択肢、ラベル、BR×2、ACL、UIアクション、UIポリシー、SLA、カタログ、変数×2、フロー、REST×2、フォーム系×4）。
 
 別セット: ATF Test Generator and Cloud Runner のインストール記録は「PoC-Phase0 Tooling (do not back out)」へ移動済み（カスタマイズをバックアウトしてもツールが消えないように）。
 
