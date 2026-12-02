@@ -27,3 +27,12 @@
 別セット: ATF Test Generator and Cloud Runner のインストール記録は「PoC-Phase0 Tooling (do not back out)」へ移動済み（カスタマイズをバックアウトしてもツールが消えないように）。
 
 既知のノイズ: インシデント作成時に OOB 由来の「Invalid query ... caused_by」等のログが出る。カスタムBRなしでも出ることを確認済み（ベースライン）。
+
+## #12 SDKスコープアプリ（2026-12-02、Mac上のClaude Code）
+
+- アプリ: PoC Upgrade Guard、スコープ `x_2330229_pocguard`、sys_app sys_id `327a92d5780c458b91a4649945f1336f`。ソースは `sdk-app/`（ServiceNow SDK 4.14.3、Fluent）。
+- v1.0.0（タグ `sdk-v1.0.0`）: テーブル `x_2330229_pocguard_request`（short_description、business_impact 1/2/3）、BR「PoC Guard: Flag high business impact」（before insert/update、影響度1で short_description に "[HIGH] " を付与）、ロール `x_2330229_pocguard.user`＋read/create/write ACL、ATF テスト「PoC Guard: High business impact is flagged」（sys_id d4ce5469272f45c1bfa87f5234add89f）。
+- v1.1.0（タグ `sdk-v1.1.0`）: 項目 `escalated`（真偽値）を追加、BR が影響度1・2で escalated=true を設定。テストに Medium ケースと escalated の検証を追加。
+- 両バージョンとも `now-sdk install` でデプロイし、`now-sdk cicd test run` で ATF 合格。
+- 切戻し手段（候補）: (a) `git checkout sdk-v1.0.0` → build → install（v1.1 で増えた項目が残るかは未検証）、(b) install 時に出力された rollback context（v1.1.0: da7771d383b09b10beb29630ceaad3cd）、(c) `now-sdk install --reinstall`。どれが効くかは次の切戻し計測で確認する。
+- 注意: この Mac には別インスタンス（dev315060）の SDK 認証が既定として登録されていた。`now-sdk init` がそちらにログインを試みた（作成物の有無は未確認）。以降は `--auth pdi` を明示し、既定も pdi に切り替わっている。
