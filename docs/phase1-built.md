@@ -1,0 +1,22 @@
+# Phase 1 作成済みカスタマイズ（2026-12-02）
+
+すべてアップデートセット「PoC-Phase1 Customer-like customizations」に記録。作成はバックグラウンドスクリプト経由（理由: クラシックフォームの自動操作がJSエラーで不安定だったため）。
+
+| # | 種別 | 対象 | 変更内容 | 戻し方の要点 |
+|---|---|---|---|---|
+| 7 | 新規 | incident.u_business_impact（選択肢 1 High / 2 Medium / 3 Low）、BR「PoC: Auto-assign by business impact」（before insert/update, order 150） | 影響度が入り割り当てグループが空のとき、High はカテゴリで Network / Hardware / Software / Database、その他は Service Desk に割り当て | 新規レコードの削除 |
+| 1 | OOB変更 | incident フォーム（Default view） | 「Business context」セクションを追加（u_business_impact、business_service、service_offering、cmdb_ci）。項目追加時に自動で入ったメイン部の u_business_impact は除去 | フォームレイアウトのバックアウト |
+| 2 | OOB変更 | BR mark_resolved | 末尾に「影響度Highが解決されたら作業メモを残す」処理を追記 | スキップレコードでOOBに戻す |
+| 3 | OOB変更 | ACL incident write（deny-unless 型、ロールなし） | 条件「影響度がHigh以外、または自分のグループが担当」を追加（元は条件なし） | 条件を空に戻す |
+| 4 | OOB変更 | UIアクション Resolve（resolve_incident） | 影響度Highは admin か担当グループのメンバーだけが解決できる条件を追加 | スキップレコードでOOBに戻す |
+| 5 | OOB変更 | UIポリシー「Show and make Parent incident mandatory if Resolution code is Duplicate」 | 条件を Duplicate または Resolved by problem に拡張 | 条件を戻す |
+| 9 | 新規 | SLA定義「PoC: High business impact resolution (8h)」 | 影響度Highで開始、解決/クローズで停止、保留で一時停止、8-5 weekdays | 新規レコードの削除 |
+| 6 | OOB変更 | カタログ Standard Laptop | 説明文に追記、変数 poc_cost_center（必須）と poc_business_justification を追加 | 説明文を戻し変数を削除 |
+| 10 | 新規 | Scripted REST「PoC Incident Summary」GET /api/2330229/poc_incident/summary | 有効なインシデントを影響度別に件数集計して返す | 新規レコードの削除 |
+| 11 | OOB変更 | SOW（view: sow）のインシデント「Impact」セクション | u_business_impact を追加 | 要素の削除 |
+
+未着手: #8 2段階承認フロー（Flow Designer の画面操作が必要）、#12 SDKスコープアプリ（Mac mini）。
+
+別セット: ATF Test Generator and Cloud Runner のインストール記録は「PoC-Phase0 Tooling (do not back out)」へ移動済み（カスタマイズをバックアウトしてもツールが消えないように）。
+
+既知のノイズ: インシデント作成時に OOB 由来の「Invalid query ... caused_by」等のログが出る。カスタムBRなしでも出ることを確認済み（ベースライン）。
