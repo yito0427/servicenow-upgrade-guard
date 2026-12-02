@@ -1,0 +1,16 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+auth/
+storageState*.json
+
+# Node / Playwright
+node_modules/
+playwright-report/
+test-results/
+.cache/
+
+# OS
+.DS_Store
